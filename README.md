@@ -290,4 +290,3 @@ pip install pyte pwntools scapy
 - `.andromity/` directories are local tooling metadata and are not part of any
   challenge.
 - `.aider*` files are assistant history and are ignored by `.gitignore`.
-# TUCTF26
