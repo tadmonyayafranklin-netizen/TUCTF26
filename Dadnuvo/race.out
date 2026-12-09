@@ -1,0 +1,4 @@
+Script started on 2026-12-06 12:07:14+01:00 [COMMAND="timeout 5 ./car-game-connect 159.89.218.245:7401 --bus udp" <not executed on terminal>]
+connecting to 159.89.218.245:7401 as lenovo...
+
+Script done on 2026-12-06 12:07:19+01:00 [COMMAND_EXIT_CODE="124"]

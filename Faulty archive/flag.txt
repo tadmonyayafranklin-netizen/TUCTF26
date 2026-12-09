@@ -1,0 +1,13 @@
+TUCTF{W@tch_Out_f0r_Th3_Backup}
+
+## Solution Summary
+
+The decommissioned archive left two RSA public keys that shared a common prime factor (a classic "common modulus / shared prime" vulnerability):
+
+1. `archive/public.pem` — modulus n1 (key-archive-01/02, purged per portal.log)
+2. `archive/portal.log` line 10 — base64-decoded payload containing modulus n2 (key-archive-03, "audit exception granted — NOT purged")
+3. `archive/flag.enc` — ciphertext c, encrypted under n1 (c < n1 confirmed)
+
+Because gcd(n1, n2) > 1, I recovered the shared prime p, factored n1 = p·q, derived the private exponent d = e^-1 mod (p-1)(q-1), and decrypted c to obtain the flag.
+
+The archive.b64 JWT confirmed key-archive-03 was retained "for audit purposes" — the overlooked cleanup artifact.

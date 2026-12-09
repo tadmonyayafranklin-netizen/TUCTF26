@@ -1,0 +1,4 @@
+body { margin: 2rem auto; max-width: 760px; font: 15px/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: #111; background: #fff; }
+.issue { white-space: pre-wrap; word-break: break-word; border: 1px solid #ccc; padding: 1.5rem; }
+.noprint a { color: #7a3410; }
+@media print { .noprint { display: none; } .issue { border: 0; } }

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from https://capture-the-wrapped.tuctf.com/ by HTTrack Website Copier/3.x [XR&CO], Sun, 06 Dec 2026 09:23:07 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your 2026 Wrapped</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- TODO(dev): remove before launch -> TUCTF{n1c3_try_but_th1s_1s_n0t_1t} -->
+  <main id="story" class="story" aria-live="polite">
+    <div class="progress" id="progress"></div>
+
+    <header class="topbar">
+      <span class="brand"><span class="brand-dot"></span>Wavvy</span>
+      <button class="mute" id="mute" aria-label="Mute">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+      </button>
+    </header>
+
+    <div class="panels" id="panels">
+      <!-- 0: intro -->
+      <section class="panel p-intro" data-bg="intro">
+        <div class="shapes"><i></i><i></i><i></i></div>
+        <p class="kicker">Hey <span data-bind="user"></span></p>
+        <h1 class="mega">Your<br>2026<br>Wrapped</h1>
+        <p class="sub">It's been a year. Let's see what you had on repeat.</p>
+        <button class="cta" id="start">Let's go</button>
+      </section>
+
+      <!-- 1: minutes -->
+      <section class="panel p-minutes" data-bg="minutes">
+        <div class="shapes"><i></i><i></i></div>
+        <p class="kicker">This year you listened for</p>
+        <h2 class="huge"><span id="minutes" data-count>0</span></h2>
+        <p class="unit">minutes</p>
+        <p class="sub">That's more than <b data-bind="minutesPct"></b> of listeners in <span data-bind="city"></span>.</p>
+      </section>
+
+      <!-- 2: genre -->
+      <section class="panel p-genre" data-bg="genre">
+        <div class="shapes"><i></i><i></i><i></i></div>
+        <p class="kicker">Your top genre was</p>
+        <h2 class="big" data-bind="topGenre"></h2>
+        <ol class="genre-list" id="genres"></ol>
+      </section>
+
+      <!-- 3: top artist -->
+      <section class="panel p-artist" data-bg="artist">
+        <div class="shapes"><i></i><i></i></div>
+        <p class="kicker">Your top artist</p>
+        <div class="avatar" id="artistArt"></div>
+        <h2 class="big" data-bind="topArtist"></h2>
+        <p class="sub">You were in the top <b data-bind="artistPct"></b> of their listeners worldwide.</p>
+        <ol class="mini-list" id="artists"></ol>
+      </section>
+
+      <!-- 4: #1 song -->
+      <section class="panel p-song" data-bg="song">
+        <div class="shapes"><i></i><i></i><i></i></div>
+        <p class="kicker">Your top song of the year</p>
+        <div class="cover big-cover spin" id="topCover"></div>
+        <h2 class="big" id="topTitle"></h2>
+        <p class="artist-line" id="topArtist"></p>
+        <p class="sub">You played it <b id="topPlays"></b> times. Some nights, on loop.</p>
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </section>
+
+      <!-- 5: top 5 -->
+      <section class="panel p-top5" data-bg="top5">
+        <p class="kicker">Your top songs</p>
+        <ol class="tracks" id="tracks"></ol>
+      </section>
+
+      <!-- 6: personality -->
+      <section class="panel p-persona" data-bg="persona">
+        <div class="shapes"><i></i><i></i><i></i></div>
+        <p class="kicker">Your listening personality</p>
+        <div class="badge" data-bind="personaCode"></div>
+        <h2 class="big" data-bind="persona"></h2>
+        <p class="sub" data-bind="personaBlurb"></p>
+        <div class="traits" id="traits"></div>
+      </section>
+
+      <!-- 7: summary -->
+      <section class="panel p-summary" data-bg="summary">
+        <div class="card" id="card">
+          <div class="card-head">
+            <div class="cover card-cover" id="cardCover"></div>
+            <div>
+              <p class="card-brand">Wavvy Wrapped 2026</p>
+              <p class="card-user" data-bind="user"></p>
+            </div>
+          </div>
+          <div class="card-cols">
+            <div>
+              <p class="card-label">Top Artists</p>
+              <ol id="cardArtists"></ol>
+            </div>
+            <div>
+              <p class="card-label">Top Songs</p>
+              <ol id="cardSongs"></ol>
+            </div>
+          </div>
+          <div class="card-cols">
+            <div>
+              <p class="card-label">Minutes Listened</p>
+              <p class="card-stat" id="cardMinutes"></p>
+            </div>
+            <div>
+              <p class="card-label">Top Genre</p>
+              <p class="card-stat" data-bind="topGenre"></p>
+            </div>
+          </div>
+        </div>
+        <button class="cta ghost" id="replay">Watch again</button>
+      </section>
+    </div>
+
+  </main>
+
+  <audio id="player" preload="none"></audio>
+  <script src="app.js"></script>
+</body>
+
+<!-- Mirrored from https://capture-the-wrapped.tuctf.com/ by HTTrack Website Copier/3.x [XR&CO], Sun, 06 Dec 2026 09:23:12 GMT -->
+</html>

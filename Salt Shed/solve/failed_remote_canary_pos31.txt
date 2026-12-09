@@ -1,0 +1,24 @@
+Failed first remote attempt (assumed canary at position 31, which is correct locally
+but not on the remote libc/startup stack layout).
+
+[*] attempt align=True #1
+...
+  0. 0x558b40c6e7eb.0x7f74d3e45305  (no note)
+...
+[*] ret=0x558b40c6e7eb canary=0x7f74d3e45305 base=0x558b40c6d000 open_gate=0x558b40c6e1c9
+[!] canary low byte not 0, position may be wrong
+Order number: Note length: Note: Noted.
+
+(no flag; retried and failed)
+
+Other observed position-31 values were libc addresses such as:
+  0x7f3b3a999305
+  0x7fe5e5d8c305
+  0x7f9d86c7d305
+  0x7f324a3ea305
+  0x7fcd48f24305
+  0x7fa18d683305
+  0x7fe6fac2b305
+
+These all end in 0x305 and are libc addresses, not the canary.
+A stack scan then located the real canary at position 29.

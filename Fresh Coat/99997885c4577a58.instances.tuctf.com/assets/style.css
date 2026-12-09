@@ -1,0 +1,26 @@
+:root { --rust: #b5541c; --rust-dark: #7a3410; --steel: #2d3640; --paper: #f6f1ea; --ink: #1f2328; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper); }
+a { color: var(--rust-dark); }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 2rem; background: var(--steel); color: #fff; border-bottom: 5px solid var(--rust); }
+.brand { color: #fff; text-decoration: none; font-weight: 800; font-size: 1.35rem; letter-spacing: .02em; }
+.brand small { font-weight: 400; opacity: .75; }
+.cog { color: var(--rust); display: inline-block; animation: spin 12s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+nav a { color: #dde3ea; text-decoration: none; margin-left: 1.1rem; font-weight: 600; }
+nav a.on, nav a:hover { color: #fff; border-bottom: 2px solid var(--rust); }
+main { max-width: 1040px; margin: 2rem auto; padding: 0 1.25rem; }
+.hero { padding: 3rem 2.5rem; border-radius: 14px; color: #fff; background: linear-gradient(135deg, var(--rust-dark), var(--rust) 60%, #d98b4a); box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+.hero h1 { margin-top: 0; font-size: 2.3rem; }
+.button { display: inline-block; margin-top: .5rem; padding: .65rem 1.2rem; background: #fff; color: var(--rust-dark); border-radius: 8px; font-weight: 700; text-decoration: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.card { background: #fff; border-radius: 12px; padding: 1.4rem 1.6rem; box-shadow: 0 2px 10px rgba(0,0,0,.07); border-top: 4px solid var(--rust); }
+.card h2 { margin-top: 0; color: var(--steel); }
+.wide { max-width: 820px; margin: 0 auto; }
+.robots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.robots article { background: var(--paper); border-radius: 10px; padding: .4rem 1rem; }
+.issues li { margin: .4rem 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .55rem .4rem; border-bottom: 1px solid #e5ddd2; }
+footer { text-align: center; padding: 2rem 1rem 3rem; color: #6b6259; }
+footer .small { font-size: .85rem; }
